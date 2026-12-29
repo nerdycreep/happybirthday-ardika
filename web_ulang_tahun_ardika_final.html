@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Ardika! — Edisi Spesial Desember 2007</title>
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts bergaya Komik & Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Font & Latar Belakang Tema Spider-Man Marvel */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #090f24;
+            background-image: 
+                radial-gradient(circle at 18% 18%, rgba(226, 54, 54, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 82% 82%, rgba(29, 78, 216, 0.35) 0%, transparent 45%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, transparent 2px, transparent 16px);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        h1, h2, .font-heading {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.06em;
+        }
+
+        /* Animasi Melayang untuk Cutout & Polaroid */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+        }
+        .animate-float {
+            animation: floatSlow 4.8s ease-in-out infinite;
+        }
+        .animate-float-delay-1 {
+            animation: floatSlow 5.6s ease-in-out infinite 0.8s;
+        }
+        .animate-float-delay-2 {
+            animation: floatSlow 5.2s ease-in-out infinite 1.6s;
+        }
+
+        /* Animasi Goyang Topi Ulang Tahun */
+        @keyframes hatWiggle {
+            0%, 100% { transform: translateX(-50%) rotate(-6deg); }
+            50% { transform: translateX(-50%) rotate(6deg); }
+        }
+        .animate-hat {
+            transform-origin: center bottom;
+            animation: hatWiggle 2.4s ease-in-out infinite;
+        }
+
+        /* Animasi Partikel Hati & Laba-Laba Terbang */
+        @keyframes riseUp {
+            0% {
+                bottom: -120px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 0.75;
+            }
+            50% {
+                transform: translateX(28px) rotate(14deg);
+            }
+            100% {
+                bottom: 110vh;
+                transform: translateX(-28px) rotate(-14deg);
+                opacity: 0;
+            }
+        }
+        .balloon {
+            position: fixed;
+            bottom: -120px;
+            z-index: 0;
+            pointer-events: none;
+            animation: riseUp linear infinite;
+        }
+
+        /* Efek Polaroid Ala Komik Marvel */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 26px 12px;
+            border: 4px solid #0f172a;
+            box-shadow: 8px 8px 0px #e23636;
+            border-radius: 14px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid:hover {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 30;
+            box-shadow: 12px 12px 0px #1d4ed8;
+        }
+
+        /* Bayangan Teks Komik */
+        .comic-shadow {
+            text-shadow: 3px 3px 0px #0f172a, 5px 5px 0px #e23636;
+        }
+
+        /* Animasi Nyala Api Lilin */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 0.92; }
+        }
+        .flame-animate {
+            transform-origin: center bottom;
+            animation: flicker 0.35s ease-in-out infinite;
+        }
+
+        /* Animasi Denyut Halus */
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-soft {
+            animation: pulseSoft 2.1s infinite;
+        }
+
+        /* Canvas Konfeti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-8">
+
+    <!-- Dekorasi Jaring Laba-Laba Pojok Kiri Atas & Kanan Bawah -->
+    <svg class="fixed top-0 left-0 w-36 sm:w-64 opacity-20 pointer-events-none z-0 text-white" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M0 0 L200 200 M0 0 L120 200 M0 0 L200 120 M0 0 L50 200 M0 0 L200 50"/>
+        <path d="M40 0 Q35 35 0 40"/>
+        <path d="M85 0 Q70 70 0 85"/>
+        <path d="M135 0 Q110 110 0 135"/>
+        <path d="M185 0 Q150 150 0 185"/>
+    </svg>
+    <svg class="fixed bottom-0 right-0 w-36 sm:w-64 opacity-20 pointer-events-none z-0 text-white rotate-180" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M0 0 L200 200 M0 0 L120 200 M0 0 L200 120 M0 0 L50 200 M0 0 L200 50"/>
+        <path d="M40 0 Q35 35 0 40"/>
+        <path d="M85 0 Q70 70 0 85"/>
+        <path d="M135 0 Q110 110 0 135"/>
+        <path d="M185 0 Q150 150 0 185"/>
+    </svg>
+
+    <!-- Canvas Konfeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Wadah Ikon Laba-Laba & Hati Melayang -->
+    <div id="balloons-container"></div>
+
+    <!-- ==========================================
+         LAYAR PEMBUKA: SPIDEY-SENSE BERBUNYI
+    =========================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-red-700 via-red-800 to-blue-950 text-white p-6 text-center transition-opacity duration-700 overflow-y-auto">
+        <!-- Badge Edisi Spesial -->
+        <div class="inline-flex items-center gap-2 bg-slate-900/80 border-2 border-yellow-400 text-yellow-300 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-10 uppercase tracking-widest shadow-lg">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2a3 3 0 0 0-3 3c0 1.1.6 2.1 1.5 2.6L4 12l2 2 4-2.5V16l-3 5 2 1 3-4 3 4 2-1-3-5v-4.5L18 14l2-2-6.5-4.4C14.4 7.1 15 6.1 15 5a3 3 0 0 0-3-3z"/>
+            </svg>
+            <span>Edisi Spesial • Desember 2007</span>
+        </div>
+
+        <!-- Cutout Foto Pembuka + Topi Ulang Tahun Spider-Man (Tanpa Background) -->
+        <div class="relative mb-5 animate-float flex flex-col items-center" style="--rot: -2deg;">
+            <!-- Topi Ulang Tahun SVG Spider-Man -->
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 absolute -top-14 left-1/2 z-20 drop-shadow-xl animate-hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,12 18,86 82,86" fill="#e23636" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M50 12 L40 86 M50 12 L60 86 M34 48 Q50 56 66 48 M25 68 Q50 78 75 68" fill="none" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="50" cy="12" r="9" fill="#facc15" stroke="#0f172a" stroke-width="4"/>
+                <path d="M16 86 Q50 96 84 86" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <!-- Gambar Cutout Lokal dengan Fallback -->
+            <img src="foto-pembuka.png"
+                 onerror="this.onerror=null; this.src='https://api.dicebear.com/9.x/adventurer/svg?seed=Ardika&backgroundColor=transparent&scale=110';"
+                 alt="Foto Ardika"
+                 class="w-44 sm:w-56 h-auto max-h-60 object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.75)]">
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-yellow-300 mb-1">
+            Spidey-Sense Berbunyi!
+        </p>
+        <h1 class="text-5xl sm:text-7xl font-bold mb-3 comic-shadow tracking-wider leading-tight">
+            Happy Birthday, Ardika!
+        </h1>
+        <p class="text-sm sm:text-lg mb-8 opacity-95 max-w-md font-medium leading-relaxed">
+            Ada 7 misi rahasia &amp; kejutan ulang tahun spesial buat cowok paling sabar kelahiran Desember 2007. Siap mulai?
+        </p>
+
+        <button onclick="openSurprise()" class="bg-blue-600 hover:bg-blue-500 text-white border-4 border-slate-900 font-heading text-2xl sm:text-3xl px-10 py-3 rounded-xl shadow-[6px_6px_0px_#0f172a] transform hover:-translate-y-1 transition duration-200 animate-pulse-soft cursor-pointer flex items-center gap-3">
+            <span>MULAI MISI</span>
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         KONTEN UTAMA BERTAHAP (7 MISI)
+    =========================================== -->
+    <main id="main-content" class="relative z-10 w-full max-w-5xl flex flex-col items-center opacity-0 transition-opacity duration-1000 hidden">
+        
+        <!-- Indikator Progress 7 Misi -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 mb-8 bg-slate-900/85 border-2 border-slate-700 px-4 sm:px-5 py-2.5 rounded-full shadow-lg">
+            <span id="dot-1" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-red-500 ring-2 ring-white transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-2" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-3" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-4" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-5" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-6" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+            <span class="w-3 sm:w-5 h-0.5 bg-slate-600"></span>
+            <span id="dot-7" class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all"></span>
+        </div>
+
+        <!-- MISI 1: Verifikasi Identitas -->
+        <section id="step-1" class="w-full max-w-xl bg-slate-900/90 border-4 border-red-600 p-6 sm:p-8 rounded-2xl shadow-[8px_8px_0px_#1d4ed8] text-center">
+            <div class="inline-block bg-blue-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Misi 1 / 7 • Edisi Desember 2007
+            </div>
+            <h2 class="text-4xl sm:text-5xl text-yellow-400 comic-shadow mb-3">VERIFIKASI IDENTITAS</h2>
+            <p class="text-slate-200 mb-6 text-sm sm:text-base leading-relaxed">
+                Sebelum lanjut ke kejutan ulang tahun, verifikasi dulu: <b>Siapa cowok kelahiran Desember 2007 yang paling sabar, baik hati, dan paling bikin bersyukur hari ini?</b>
+            </p>
+            <div class="grid grid-cols-1 gap-3">
+                <button onclick="nextStep(2)" class="bg-red-600 hover:bg-red-500 text-white border-2 border-slate-900 font-bold py-3.5 px-5 rounded-xl shadow-[4px_4px_0px_#0f172a] transform hover:-translate-y-0.5 transition cursor-pointer">
+                    Ya jelas ARDIKA, yang lagi ulang tahun hari ini!
+                </button>
+                <button onclick="nextStep(2)" class="bg-blue-600 hover:bg-blue-500 text-white border-2 border-slate-900 font-bold py-3.5 px-5 rounded-xl shadow-[4px_4px_0px_#0f172a] transform hover:-translate-y-0.5 transition cursor-pointer">
+                    Jelas si paling spesial kelahiran Desember 2007 ini lah!
+                </button>
+            </div>
+        </section>
+
+        <!-- MISI 2: Alasan Aku Bersyukur Ada Kamu (3 Kartu Flip/Reveal) -->
+        <section id="step-2" class="w-full max-w-3xl hidden flex-col items-center text-center">
+            <div class="inline-block bg-pink-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Misi 2 / 7
+            </div>
+            <h2 class="text-4xl sm:text-5xl text-white comic-shadow mb-2">ALASAN AKU BERSYUKUR ADA KAMU</h2>
+            <p class="text-slate-200 text-sm sm:text-base mb-8">Klik setiap kartu di bawah ini untuk membuka pesan tulus buatmu.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-8">
+                <button onclick="revealReason(this, 'Terima kasih karena kamu selalu sabar banget menghadapi aku, gak pernah lelah dengerin cerita, dan selalu ada dengan cara yang paling menenangkan.')" class="bg-slate-900/90 border-4 border-blue-500 p-6 rounded-2xl shadow-[6px_6px_0px_#e23636] hover:-translate-y-1 transition cursor-pointer min-h-[175px] flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 text-yellow-400 mb-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-heading text-3xl text-yellow-400 tracking-wider mb-1">KARTU #1</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest">Klik untuk buka</span>
+                </button>
+
+                <button onclick="revealReason(this, 'Kamu gak pernah perlu jadi superhero berkostum merah-biru buat bikin aku merasa aman. Kehadiranmu yang tulus aja sudah sangat berharga buatku.')" class="bg-slate-900/90 border-4 border-red-500 p-6 rounded-2xl shadow-[6px_6px_0px_#1d4ed8] hover:-translate-y-1 transition cursor-pointer min-h-[175px] flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 text-red-400 mb-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a3 3 0 0 0-3 3c0 1.1.6 2.1 1.5 2.6L4 12l2 2 4-2.5V16l-3 5 2 1 3-4 3 4 2-1-3-5v-4.5L18 14l2-2-6.5-4.4C14.4 7.1 15 6.1 15 5a3 3 0 0 0-3-3z"/>
+                    </svg>
+                    <span class="font-heading text-3xl text-yellow-400 tracking-wider mb-1">KARTU #2</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest">Klik untuk buka</span>
+                </button>
+
+                <button onclick="revealReason(this, 'Dunia beruntung banget punya kamu sejak Desember 2007. Aku doakan semua hal baik yang kamu perjuangkan bisa segera tercapai satu per satu.')" class="bg-slate-900/90 border-4 border-yellow-400 p-6 rounded-2xl shadow-[6px_6px_0px_#e23636] hover:-translate-y-1 transition cursor-pointer min-h-[175px] flex flex-col items-center justify-center">
+                    <svg class="w-10 h-10 text-blue-400 mb-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span class="font-heading text-3xl text-yellow-400 tracking-wider mb-1">KARTU #3</span>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest">Klik untuk buka</span>
+                </button>
+            </div>
+
+            <button onclick="nextStep(3)" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer">
+                LANJUT KE ARSIP KENANGAN →
+            </button>
+        </section>
+
+        <!-- MISI 3: Arsip Kenangan (3 Polaroid Bergerak) -->
+        <section id="step-3" class="w-full hidden flex-col items-center">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-red-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                    Misi 3 / 7
+                </div>
+                <h2 class="text-4xl sm:text-6xl text-white comic-shadow mb-2">ARSIP KENANGAN</h2>
+                <p class="text-slate-200 text-sm sm:text-base">Setiap momen bareng kamu selalu jadi bagian terbaik dalam hariku.</p>
+            </div>
+
+            <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 items-center justify-items-center mb-10 px-2">
+                <!-- Foto 1 -->
+                <div class="polaroid animate-float w-64 sm:w-full max-w-[260px]" style="--rot: -4deg;">
+                    <div class="overflow-hidden rounded-lg aspect-[4/5] bg-slate-800 border-2 border-slate-900">
+                        <img src="foto-1.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x500/1e293b/facc15?text=foto-1.jpg';"
+                             alt="Si Paling Bikin Tenang"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-center font-heading text-slate-900 mt-3 text-xl tracking-wide">Si Paling Bikin Tenang</p>
+                </div>
+
+                <!-- Foto 2 (Highlight Tengah) -->
+                <div class="polaroid animate-float-delay-1 w-72 sm:w-full max-w-[290px] sm:-mt-8 z-20" style="--rot: 1deg;">
+                    <div class="overflow-hidden rounded-lg aspect-[4/5] bg-slate-800 border-2 border-slate-900">
+                        <img src="foto-2.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x500/991b1b/ffffff?text=foto-2.jpg';"
+                             alt="Favoritku Selamanya"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-center font-heading text-red-600 mt-3 text-2xl tracking-wide">Favoritku Selamanya</p>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="polaroid animate-float-delay-2 w-64 sm:w-full max-w-[260px]" style="--rot: 5deg;">
+                    <div class="overflow-hidden rounded-lg aspect-[4/5] bg-slate-800 border-2 border-slate-900">
+                        <img src="foto-3.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x500/1e3a8a/facc15?text=foto-3.jpg';"
+                             alt="Tumbuh Hebat Terus Ya"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-center font-heading text-slate-900 mt-3 text-xl tracking-wide">Tumbuh Hebat Terus Ya</p>
+                </div>
+            </div>
+
+            <button onclick="nextStep(4)" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer">
+                BUKA KUPON SPESIAL →
+            </button>
+        </section>
+
+        <!-- MISI 4: Kupon Spesial Ulang Tahun (3 Voucher) -->
+        <section id="step-4" class="w-full max-w-4xl hidden flex-col items-center text-center">
+            <div class="inline-block bg-blue-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Misi 4 / 7
+            </div>
+            <h2 class="text-4xl sm:text-5xl text-white comic-shadow mb-2">KUPON SPESIAL ULTAH</h2>
+            <p class="text-slate-200 text-sm sm:text-base mb-8">Khusus buat Ardika, kamu berhak klaim 3 voucher edisi Spider-Man ini!</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-8">
+                <!-- Voucher 1 -->
+                <div class="bg-slate-900/90 border-4 border-dashed border-red-500 p-5 rounded-2xl text-left flex flex-col justify-between shadow-[6px_6px_0px_#0f172a]">
+                    <div>
+                        <p class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">Voucher #1</p>
+                        <h3 class="font-heading text-2xl text-white mb-2">MAKAN ENAK BEBAS PILIH</h3>
+                        <p class="text-xs text-slate-300 mb-5 leading-relaxed">Kamu yang tentuin mau makan apa dan di mana, aku yang temenin &amp; traktir spesial hari ini!</p>
+                    </div>
+                    <button onclick="claimVoucher(this)" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl transition cursor-pointer text-sm">
+                        KLAIM VOUCHER
+                    </button>
+                </div>
+
+                <!-- Voucher 2 -->
+                <div class="bg-slate-900/90 border-4 border-dashed border-blue-500 p-5 rounded-2xl text-left flex flex-col justify-between shadow-[6px_6px_0px_#0f172a]">
+                    <div>
+                        <p class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">Voucher #2</p>
+                        <h3 class="font-heading text-2xl text-white mb-2">NONTON &amp; MARATON FILM</h3>
+                        <p class="text-xs text-slate-300 mb-5 leading-relaxed">Bebas pilih film Spider-Man atau film favoritmu lainnya sambil ngobrol santai berdua.</p>
+                    </div>
+                    <button onclick="claimVoucher(this)" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl transition cursor-pointer text-sm">
+                        KLAIM VOUCHER
+                    </button>
+                </div>
+
+                <!-- Voucher 3 -->
+                <div class="bg-slate-900/90 border-4 border-dashed border-yellow-400 p-5 rounded-2xl text-left flex flex-col justify-between shadow-[6px_6px_0px_#0f172a]">
+                    <div>
+                        <p class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">Voucher #3</p>
+                        <h3 class="font-heading text-2xl text-white mb-2">SATU PERMINTAAN BEBAS</h3>
+                        <p class="text-xs text-slate-300 mb-5 leading-relaxed">Kupon rahasia buat 1 permintaan apa pun yang pengen kamu wujudkan bareng aku.</p>
+                    </div>
+                    <button onclick="claimVoucher(this)" class="w-full bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold py-2.5 rounded-xl transition cursor-pointer text-sm">
+                        KLAIM VOUCHER
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="nextStep(5)" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer">
+                SESI TIUP LILIN →
+            </button>
+        </section>
+
+        <!-- MISI 5: Sesi Tiup Lilin Kue Spider-Man -->
+        <section id="step-5" class="w-full max-w-xl hidden flex-col items-center text-center">
+            <div class="inline-block bg-red-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Misi 5 / 7
+            </div>
+            <h2 class="text-4xl sm:text-5xl text-white comic-shadow mb-2">MAKE A WISH &amp; TIUP LILIN!</h2>
+            <p id="cake-instruction" class="text-slate-200 text-sm sm:text-base mb-6">
+                Pejamkan mata sebentar, ucapkan doa terbaikmu, lalu klik kue atau tombol di bawah untuk meniup lilinnya.
+            </p>
+
+            <!-- Kue Ulang Tahun SVG Kustom Tema Spider-Man -->
+            <div class="relative flex flex-col items-center justify-center mb-6 cursor-pointer select-none" onclick="blowCandle()">
+                <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-[0_14px_22px_rgba(0,0,0,0.65)]" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Piring Kue -->
+                    <ellipse cx="130" cy="222" rx="108" ry="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="4"/>
+                    <ellipse cx="130" cy="218" rx="96" ry="12" fill="#f1f5f9"/>
+
+                    <!-- Kue Bawah (Biru Spider-Man) -->
+                    <path d="M52 155 L52 212 Q130 232 208 212 L208 155 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="4"/>
+                    <path d="M52 180 Q130 200 208 180" fill="none" stroke="#0f172a" stroke-width="2" opacity="0.5"/>
+                    <path d="M90 162 L90 218 M130 165 L130 222 M170 162 L170 218" stroke="#0f172a" stroke-width="2" opacity="0.5"/>
+                    <ellipse cx="130" cy="155" rx="78" ry="16" fill="#2563eb" stroke="#0f172a" stroke-width="4"/>
+
+                    <!-- Kue Atas (Merah Spider-Man) -->
+                    <path d="M74 105 L74 152 Q130 168 186 152 L186 105 Z" fill="#e23636" stroke="#0f172a" stroke-width="4"/>
+                    <path d="M74 128 Q130 144 186 128" fill="none" stroke="#0f172a" stroke-width="2" opacity="0.55"/>
+                    <path d="M102 110 L102 158 M130 112 L130 161 M158 110 L158 158" stroke="#0f172a" stroke-width="2" opacity="0.55"/>
+                    <ellipse cx="130" cy="105" rx="56" ry="12" fill="#ef4444" stroke="#0f172a" stroke-width="4"/>
+
+                    <!-- Ikon Laba-Laba Kecil di Tengah Kue -->
+                    <path d="M130 124 c-3 0-5 2-5 5 0 2 1 3 2 4l-6 4 1.5 2 5-3 1 5h3l1-5 5 3 1.5-2-6-4c1-1 2-2 2-4 0-3-2-5-5-5z" fill="#0f172a"/>
+
+                    <!-- Lilin Merah-Putih -->
+                    <rect x="122" y="54" width="16" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+                    <path d="M122 68 L138 60 M122 82 L138 74 M122 96 L138 88" stroke="#e23636" stroke-width="5"/>
+                    <line x1="130" y1="54" x2="130" y2="44" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Nyala Api Lilin -->
+                    <g id="candle-flame" class="flame-animate">
+                        <path d="M130 16 C142 30 142 44 130 46 C118 44 118 30 130 16 Z" fill="#facc15" stroke="#ea580c" stroke-width="2"/>
+                        <path d="M130 27 C135 34 135 42 130 44 C125 42 125 34 130 27 Z" fill="#fef08a"/>
+                    </g>
+
+                    <!-- Asap Tipis Setelah Ditiup -->
+                    <g id="candle-smoke" class="hidden opacity-75">
+                        <path d="M130 42 Q122 30 132 18 T128 4" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <button id="btn-blow-candle" onclick="blowCandle()" class="bg-blue-600 hover:bg-blue-500 text-white border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer mb-3">
+                TIUP LILIN SEKARANG!
+            </button>
+
+            <button id="btn-after-cake" onclick="nextStep(6)" class="hidden bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer">
+                COBA FITUR MATCH →
+            </button>
+        </section>
+
+        <!-- MISI 6: Match & Tarik Jaring -->
+        <section id="step-6" class="w-full max-w-2xl hidden flex-col items-center text-center">
+            <div class="inline-block bg-pink-600 text-white font-bold text-xs px-3 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Misi 6 / 7
+            </div>
+            <h2 class="text-4xl sm:text-5xl text-white comic-shadow mb-2">MATCH &amp; TARIK JARING</h2>
+            <p id="match-subtitle" class="text-slate-200 text-sm sm:text-base mb-6">
+                Geser tali jaring di bawah ke kanan untuk menarik kita berdua makin dekat!
+            </p>
+
+            <!-- Area Foto Match + Tali Jaring -->
+            <div class="relative w-full h-60 sm:h-72 bg-slate-900/85 border-4 border-red-600 rounded-2xl shadow-[8px_8px_0px_#1d4ed8] flex items-center justify-center overflow-hidden mb-6 px-4">
+                <!-- Tali Jaring Penghubung -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 220" preserveAspectRatio="none">
+                    <line id="web-rope" x1="85" y1="110" x2="315" y2="110" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="8 6"/>
+                </svg>
+
+                <!-- Badge MATCH! -->
+                <div id="match-badge" class="absolute top-3 left-1/2 -translate-x-1/2 z-30 opacity-0 scale-50 transition-all duration-300 bg-yellow-400 text-slate-900 border-2 border-slate-900 font-heading text-2xl sm:text-3xl px-5 py-0.5 rounded-full shadow-[4px_4px_0px_#e23636]">
+                    MATCH!
+                </div>
+
+                <!-- Foto Kiri (match-1.jpg) -->
+                <div id="match-left" class="relative z-10 flex flex-col items-center transition-transform duration-150" style="transform: translateX(-72px);">
+                    <div class="w-24 h-28 sm:w-32 sm:h-36 rounded-xl overflow-hidden border-4 border-blue-500 shadow-[0_10px_18px_rgba(0,0,0,0.8)] bg-slate-800">
+                        <img src="match-1.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x360/1e3a8a/ffffff?text=match-1.jpg';"
+                             alt="Ardika & Kamu 1"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 bg-blue-600 text-white text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full">ARDIKA</span>
+                </div>
+
+                <!-- Ikon Hati di Tengah -->
+                <div id="match-heart" class="absolute z-20 pointer-events-none opacity-0 scale-50 transition-all duration-300">
+                    <svg class="w-16 h-16 text-pink-500 drop-shadow-[0_0_18px_rgba(236,72,153,0.95)]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <!-- Foto Kanan (match-2.jpg) -->
+                <div id="match-right" class="relative z-10 flex flex-col items-center transition-transform duration-150" style="transform: translateX(72px);">
+                    <div class="w-24 h-28 sm:w-32 sm:h-36 rounded-xl overflow-hidden border-4 border-pink-500 shadow-[0_10px_18px_rgba(0,0,0,0.8)] bg-slate-800">
+                        <img src="match-2.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x360/9d174d/ffffff?text=match-2.jpg';"
+                             alt="Ardika & Kamu 2"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 bg-pink-600 text-white text-[10px] sm:text-xs font-bold px-3 py-0.5 rounded-full">AKU</span>
+                </div>
+            </div>
+
+            <!-- Slider Tali Tarik -->
+            <div class="w-full max-w-md mb-6 px-2">
+                <input id="match-slider" type="range" min="0" max="100" value="0" oninput="updateMatch(this.value)" class="w-full h-3 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-red-500">
+                <div class="flex justify-between text-xs text-slate-300 font-bold mt-2">
+                    <span>Masih Jauh</span>
+                    <span id="match-percent" class="text-yellow-400">0% Match</span>
+                    <span>Dekat Banget!</span>
+                </div>
+            </div>
+
+            <button id="btn-after-match" onclick="nextStep(7)" class="hidden bg-yellow-400 hover:bg-yellow-300 text-slate-900 border-4 border-slate-900 font-heading text-2xl px-8 py-3 rounded-xl shadow-[6px_6px_0px_#e23636] transform hover:-translate-y-1 transition cursor-pointer">
+                BUKA SURAT CINTA →
+            </button>
+        </section>
+
+        <!-- MISI 7: Surat Cinta & Penutup -->
+        <section id="step-7" class="w-full max-w-2xl hidden flex-col items-center text-center">
+            <div class="inline-block bg-yellow-400 text-slate-900 font-bold text-xs px-4 py-1 rounded-full mb-3 uppercase tracking-widest">
+                Edisi Spesial • Desember 2007
+            </div>
+            <h1 class="text-5xl sm:text-7xl font-bold text-white comic-shadow mb-2">
+                HAPPY BIRTHDAY!
+            </h1>
+            <h2 class="text-3xl sm:text-5xl font-bold text-yellow-400 drop-shadow-[3px_3px_0px_#0f172a] mb-6">
+                ARDIKA
+            </h2>
+
+            <div class="bg-slate-900/90 border-4 border-blue-500 p-6 sm:p-8 rounded-2xl shadow-[8px_8px_0px_#e23636] mb-8 text-left space-y-4">
+                <p class="text-pink-400 font-semibold text-sm sm:text-base leading-relaxed italic">
+                    &ldquo;Selamat ulang tahun untuk sosok kelahiran Desember 2007 yang paling tulus dan selalu bikin hariku terasa lebih hangat.&rdquo;
+                </p>
+                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                    Ardika, selamat bertambah usia ya. Di hari spesialmu ini, aku cuma pengen mendoakan yang terbaik untuk setiap langkah yang akan kamu ambil. Semoga kamu selalu diberi kesehatan, ketenangan hati, kelancaran rezeki, dan semoga semua impian serta keinginan yang sedang kamu perjuangkan bisa tercapai satu per satu sesuai harapanmu.
+                </p>
+                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                    Terima kasih juga ya karena selama ini selalu sabar menemani aku dengan hangat, tanpa pernah banyak menuntut. Aku benar-benar bersyukur bisa mengenalmu dan merayakan hari lahirmu hari ini. Tetap jadi Ardika yang baik, hebat, dan rendah hati ya.
+                </p>
+                <p class="text-yellow-300 font-bold text-sm sm:text-base pt-2">
+                    I love you in every universe, Ardika.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="fireConfetti(180)" class="bg-red-600 hover:bg-red-500 text-white border-2 border-slate-900 font-bold px-6 py-3 rounded-xl shadow-[4px_4px_0px_#0f172a] transform hover:-translate-y-1 transition cursor-pointer">
+                    Tembak Konfeti Lagi
+                </button>
+                <button onclick="nextStep(1)" class="bg-slate-800 hover:bg-slate-700 text-white border-2 border-slate-600 font-bold px-6 py-3 rounded-xl shadow-[4px_4px_0px_#0f172a] transform hover:-translate-y-1 transition cursor-pointer">
+                    Ulangi Dari Awal
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Membuka Layar Pembuka & Memulai Animasi Latar
+        function openSurprise() {
+            const overlay = document.getElementById('intro-overlay');
+            const mainContent = document.getElementById('main-content');
+
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 700);
+
+            mainContent.classList.remove('hidden');
+            setTimeout(() => {
+                mainContent.classList.remove('opacity-0');
+            }, 50);
+
+            createBalloons();
+            fireConfetti(140);
+        }
+
+        // 2. Membuat Ikon Hati & Laba-Laba SVG Melayang
+        function createBalloons() {
+            const container = document.getElementById('balloons-container');
+            if (!container || container.children.length > 0) return;
+
+            const colors = ['#e23636', '#1d4ed8', '#facc15', '#ec4899'];
+            const total = 16;
+
+            for (let i = 0; i < total; i++) {
+                const el = document.createElement('div');
+                el.className = 'balloon';
+                const left = Math.random() * 94;
+                const duration = 8 + Math.random() * 7;
+                const delay = Math.random() * 6;
+                const size = 22 + Math.random() * 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                el.style.left = `${left}vw`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+
+                if (i % 2 === 0) {
+                    el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                } else {
+                    el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.5"><path d="M12 2a3 3 0 0 0-3 3c0 1.1.6 2.1 1.5 2.6L4 12l2 2 4-2.5V16l-3 5 2 1 3-4 3 4 2-1-3-5v-4.5L18 14l2-2-6.5-4.4C14.4 7.1 15 6.1 15 5a3 3 0 0 0-3-3z"/></svg>`;
+                }
+                container.appendChild(el);
+            }
+        }
+
+        // 3. Navigasi Antar Misi (1 sampai 7)
+        function nextStep(stepNumber) {
+            const steps = [1, 2, 3, 4, 5, 6, 7];
+            steps.forEach(num => {
+                const el = document.getElementById(`step-${num}`);
+                const dot = document.getElementById(`dot-${num}`);
+                if (!el || !dot) return;
+
+                if (num === stepNumber) {
+                    el.classList.remove('hidden');
+                    if (num !== 1) el.classList.add('flex');
+                    dot.className = 'w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-red-500 ring-2 ring-white transition-all scale-110';
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                    dot.className = num < stepNumber
+                        ? 'w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-blue-500 transition-all'
+                        : 'w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-600 transition-all';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            fireConfetti(stepNumber === 7 ? 200 : 60);
+        }
+
+        // 4. Misi 2: Membuka Kartu Pesan
+        function revealReason(btn, text) {
+            btn.innerHTML = `<p class="text-white text-sm sm:text-base font-medium leading-relaxed">${text}</p>`;
+            btn.classList.remove('border-blue-500', 'border-red-500', 'border-yellow-400');
+            btn.classList.add('border-pink-500', 'bg-slate-800');
+            btn.disabled = true;
+            fireConfetti(40);
+        }
+
+        // 5. Misi 4: Klaim Voucher
+        function claimVoucher(btn) {
+            btn.innerText = 'BERHASIL DIKLAIM!';
+            btn.className = 'w-full bg-green-600 text-white font-bold py-2.5 rounded-xl text-sm cursor-default';
+            btn.disabled = true;
+            fireConfetti(70);
+        }
+
+        // 6. Misi 5: Tiup Lilin Kue Spider-Man
+        let isCandleBlown = false;
+        function blowCandle() {
+            if (isCandleBlown) return;
+            isCandleBlown = true;
+
+            document.getElementById('candle-flame').classList.add('hidden');
+            document.getElementById('candle-smoke').classList.remove('hidden');
+            document.getElementById('cake-instruction').innerText = 'Yeay! Semoga semua doa dan harapanmu di usia baru ini terkabul ya, Ardika!';
+            document.getElementById('btn-blow-candle').classList.add('hidden');
+            document.getElementById('btn-after-cake').classList.remove('hidden');
+            fireConfetti(170);
+        }
+
+        // 7. Misi 6: Slider Match & Tarik Jaring
+        let isMatched = false;
+        function updateMatch(val) {
+            const left = document.getElementById('match-left');
+            const right = document.getElementById('match-right');
+            const rope = document.getElementById('web-rope');
+            const heart = document.getElementById('match-heart');
+            const badge = document.getElementById('match-badge');
+            const percentText = document.getElementById('match-percent');
+            const subtitle = document.getElementById('match-subtitle');
+            const btnNext = document.getElementById('btn-after-match');
+
+            const offset = 72 - (val * 0.62);
+            left.style.transform = `translateX(-${offset}px)`;
+            right.style.transform = `translateX(${offset}px)`;
+
+            const ropeInset = val * 0.85;
+            rope.setAttribute('x1', 85 + ropeInset);
+            rope.setAttribute('x2', 315 - ropeInset);
+
+            percentText.innerText = `${val}% Match`;
+
+            if (val >= 95) {
+                heart.classList.remove('opacity-0', 'scale-50');
+                heart.classList.add('opacity-100', 'scale-110');
+                badge.classList.remove('opacity-0', 'scale-50');
+                badge.classList.add('opacity-100', 'scale-100');
+                subtitle.innerText = '100% MATCH! Kita emang pas banget bareng terus ya!';
+                btnNext.classList.remove('hidden');
+                if (!isMatched) {
+                    isMatched = true;
+                    fireConfetti(150);
+                }
+            } else {
+                heart.classList.add('opacity-0', 'scale-50');
+                heart.classList.remove('opacity-100', 'scale-110');
+                badge.classList.add('opacity-0', 'scale-50');
+                badge.classList.remove('opacity-100', 'scale-100');
+            }
+        }
+
+        // 8. Sistem Partikel Konfeti (HTML5 Canvas)
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#e23636', '#1d4ed8', '#facc15', '#ffffff', '#ec4899'];
+
+        function fireConfetti(amount = 120) {
+            for (let i = 0; i < amount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 3 + 2,
+                    vx: Math.random() * 2 - 1,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 6 - 3
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.y += p.vy;
+                p.x += p.vx;
+                p.angle += p.spin;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        window.onload = function() {
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
